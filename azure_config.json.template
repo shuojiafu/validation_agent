@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://your-resource-name.openai.azure.com/",
+  "api_key": "YOUR_AZURE_OPENAI_API_KEY",
+  "api_version": "2024-02-15-preview",
+  "embedding_deployment": "text-embedding-ada-002",
+  "chat_deployment": "gpt-4.1"
+}

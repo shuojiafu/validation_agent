@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+ngrok.log
+streamlit.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Environment variables and sensitive config
+.env
+.env.local
+azure_config.json
+
+# Validation reports (optional - uncomment if you don't want to track these)
+# validation_report_*.json
