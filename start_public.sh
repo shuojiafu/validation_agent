@@ -1,7 +1,7 @@
 #!/bin/bash
 # Start Validation UI and expose it publicly via ngrok
 
-echo "🚀 Starting Validation System with Public Access"
+echo "Starting Validation System with Public Access"
 echo "=============================================="
 echo ""
 
@@ -14,11 +14,11 @@ fi
 
 # Check if streamlit is installed
 if ! command -v streamlit &> /dev/null; then
-    echo "⚠️  Streamlit not found in PATH. Trying with venv..."
+    echo "Streamlit not found in PATH. Trying with venv..."
     if [ -d "venv" ]; then
         source venv/bin/activate
     else
-        echo "❌ Virtual environment not found. Please run: python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt"
+        echo "Virtual environment not found. Please run: python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt"
         exit 1
     fi
 fi
@@ -27,7 +27,7 @@ fi
 pkill -f "streamlit run validation_ui.py" 2>/dev/null || true
 
 # Start Streamlit in background
-echo "📊 Starting Streamlit UI..."
+echo "Starting Streamlit UI..."
 STREAMLIT_SERVER_HEADLESS=true streamlit run validation_ui.py --server.headless=true --server.port=8501 > streamlit.log 2>&1 &
 STREAMLIT_PID=$!
 
@@ -41,11 +41,11 @@ if ! ps -p $STREAMLIT_PID > /dev/null; then
     exit 1
 fi
 
-echo "✅ Streamlit running on http://localhost:8501"
+echo "Streamlit running on http://localhost:8501"
 echo ""
 
 # Start ngrok
-echo "🌐 Starting ngrok tunnel..."
+echo "Starting ngrok tunnel..."
 ngrok http 8501 --log=stdout > ngrok.log 2>&1 &
 NGROK_PID=$!
 
@@ -54,7 +54,7 @@ sleep 3
 
 # Get the public URL
 echo ""
-echo "🎉 Public URLs:"
+echo "Public URLs:"
 echo "=============================================="
 curl -s http://localhost:4040/api/tunnels | python3 -c "
 import sys, json
@@ -68,16 +68,16 @@ except:
 
 echo "=============================================="
 echo ""
-echo "📝 Process IDs:"
+echo "Process IDs:"
 echo "  Streamlit PID: $STREAMLIT_PID"
 echo "  Ngrok PID: $NGROK_PID"
 echo ""
-echo "🎛️  Management:"
+echo "Management:"
 echo "  View logs: tail -f streamlit.log ngrok.log"
 echo "  ngrok dashboard: http://localhost:4040"
 echo "  Stop: ./stop_public.sh or kill $STREAMLIT_PID $NGROK_PID"
 echo ""
-echo "✨ Your validation system is now publicly accessible!"
+echo "Your validation system is now publicly accessible!"
 echo "   Share the HTTPS URL above with your team"
 echo ""
 
